@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Интерактивный конспект: компоненты интерфейса — мобильное меню-бургер, модальное окно, слайдер, вкладки и требования доступности.">
+  <title>UI-компоненты · Интерактивный конспект</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav">
+  <a class="brand" href="#hero" aria-label="В начало конспекта">
+    <span class="brand-mark">UI</span>
+    <span class="brand-text"><b>UI COMPONENTS</b><span>Интерактивный конспект</span></span>
+  </a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+  <nav class="nav-links" id="navLinks" aria-label="Разделы конспекта">
+    <a href="#intro">О компонентах</a>
+    <a href="#burger">Меню-бургер</a>
+    <a href="#modal">Модальное окно</a>
+    <a href="#slider">Слайдер</a>
+    <a href="#tabs">Вкладки</a>
+    <a href="#a11y">Доступность</a>
+    <a href="#checklist">Чек-лист</a>
+  </nav>
+  <div class="progress-line" id="progressLine"></div>
+</header>
+<main>
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">06.11.2026 · Компоненты интерфейса</span>
+      <h1>Меню, модалки, <span class="grad-text">слайдер</span> и <span class="grad-text">вкладки</span></h1>
+      <p class="lead">Компонент — самостоятельный, переиспользуемый кусочек интерфейса со своей разметкой, стилями и логикой. Разбираем 4 базовых компонента с живыми демо и требованиями доступности.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#burger">К компонентам <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#a11y">Требования a11y</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>4</b><span>компонента</span></div>
+        <div class="stat"><b>ARIA</b><span>доступность</span></div>
+        <div class="stat"><b>Tab/Enter</b><span>с клавиатуры</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="code-head"><span>pattern.js</span><button class="copy-btn" type="button" data-copy="#heroCode">Скопировать</button></div>
+      <pre class="code" id="heroCode">// Классика интерактива в UI:
+// 1. найти элементы
+// 2. снять состояние со всех
+// 3. поставить на выбранный
+const component = {
+  markup: "HTML + ARIA-атрибуты",
+  styles: "CSS (изоляция и состояния)",
+  logic:  "JS (клики + клавиатура)"
+};</pre>
+    </div>
+  </div>
+</section>
+<!-- INTRO -->
+<section id="intro">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">01 · Основы</span>
+      <h2>Почему компоненты — это важно</h2>
+      <p class="lead">Примеры компонентов: кнопка, карточка товара, меню, модалка, слайдер, вкладки, аккордеон, форма, тост-уведомление, пагинация.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <span class="badge">01</span>
+        <h3 class="mt-12">Переиспользование</h3>
+        <p class="hint">Один и тот же слайдер можно использовать на пяти разных страницах без дублирования кода.</p>
+      </div>
+      <div class="card">
+        <span class="badge">02</span>
+        <h3 class="mt-12">Изоляция</h3>
+        <p class="hint">Правки в меню не ломают форму и соседние блоки интерфейса.</p>
+      </div>
+      <div class="card">
+        <span class="badge">03</span>
+        <h3 class="mt-12">Понятность</h3>
+        <p class="hint">Всей команде ясно, где лежит разметка, стили и логика каждого элемента.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- БУРГЕР-МЕНЮ -->
+<section id="burger">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">02 · Компонент 1</span>
+      <h2>Мобильное меню-бургер</h2>
+      <p class="lead">Крестик и положение панели зависят от <code>aria-expanded</code> — того же атрибута, который нужен скринридеру.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Интерактивное демо</h3>
+        <p class="hint">Нажмите кнопку-бургер — меню раскроется, а иконка превратится в крестик.</p>
+        <div class="demo-box">
+          <div class="demo-header">
+            <a href="#burger" class="demo-logo">Будажапов Тимур</a>
+            <button class="menu-toggle" id="demoBurgerBtn" type="button" aria-expanded="false" aria-controls="demoSiteNav" aria-label="Открыть меню">
+              <span class="menu-toggle__icon"></span>
+            </button>
+          </div>
+          <nav id="demoSiteNav" class="demo-nav" aria-label="Демо навигация">
+            <a href="#burger">Обо мне</a>
+            <a href="#burger">Навыки</a>
+            <a href="#burger">Проекты</a>
+            <a href="#burger">Контакты</a>
+          </nav>
+        </div>
+        <ul class="list-clean">
+          <li><code>aria-expanded</code> — открыто ли меню (скринридер озвучит состояние).</li>
+          <li><code>aria-controls="site-nav"</code> — каким элементом управляет кнопка.</li>
+          <li><code>aria-label</code> — подпись для кнопки-иконки.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Исходный код</h3>
+        <div class="code-head mt-12"><span>burger.html</span><button class="copy-btn" type="button" data-copy="#burgerHtml">Скопировать</button></div>
+        <pre class="code" id="burgerHtml">&lt;header class="site-header"&gt;
+  &lt;a href="/" class="logo"&gt;Будажапов Тимур&lt;/a&gt;
+  &lt;button class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Открыть меню"&gt;
+    &lt;span class="menu-toggle__icon"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;nav id="site-nav" class="site-nav"&gt;
+    &lt;a href="#about"&gt;Обо мне&lt;/a&gt;
+    &lt;a href="#skills"&gt;Навыки&lt;/a&gt;
+    &lt;a href="#projects"&gt;Проекты&lt;/a&gt;
+    &lt;a href="#contacts"&gt;Контакты&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</pre>
+        <div class="code-head mt-16"><span>burger.js</span><button class="copy-btn" type="button" data-copy="#burgerJs">Скопировать</button></div>
+        <pre class="code" id="burgerJs">const menuToggle = document.querySelector('.menu-toggle');
+const siteNav = document.querySelector('.site-nav');
+menuToggle.addEventListener('click', () => {
+  const isOpen = siteNav.classList.toggle('is-open');
+  menuToggle.setAttribute('aria-expanded', isOpen);
+  menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+});
+siteNav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    siteNav.classList.remove('is-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  });
+});</pre>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- МОДАЛЬНОЕ ОКНО -->
+<section id="modal">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">03 · Компонент 2</span>
+      <h2>Модальное окно</h2>
+      <p class="lead">Всплывающий слой, который блокирует остальную страницу, пока не закрыт. Примеры: «Записаться», «Войти», подтверждение удаления.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Интерактивное демо</h3>
+        <p class="hint">Попробуйте закрыть окно кнопкой, клавишей <code>Escape</code> или кликом по фону.</p>
+        <div class="demo-box" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <button class="btn btn-primary" type="button" data-open-modal="#modal-contact">Открыть модальное окно</button>
+          <button class="btn btn-ghost" type="button" data-open-modal="#modal-confirm">Подтверждение удаления</button>
+        </div>
+        <ul class="list-clean mt-16">
+          <li><code>role="dialog"</code> + <code>aria-modal="true"</code> — скринридер понимает, что это модалка.</li>
+          <li><code>aria-labelledby="modal-title"</code> — озвучивает заголовок окна.</li>
+          <li>У кнопки закрытия есть <code>aria-label</code>.</li>
+          <li>Фокус переносится в окно и возвращается назад при закрытии.</li>
+          <li>Прокрутка фона блокируется, пока окно открыто.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Универсальный вызов</h3>
+        <div class="code-head mt-12"><span>modal-trigger.html</span><button class="copy-btn" type="button" data-copy="#modalCode">Скопировать</button></div>
+        <pre class="code" id="modalCode">&lt;!-- Одна функция обслуживает любое число модалок --&gt;
+&lt;button data-open-modal="#modal-contact"&gt;
+  Записаться
+&lt;/button&gt;
+&lt;div class="modal" id="modal-contact"
+     role="dialog" aria-modal="true"
+     aria-labelledby="modal-title"&gt;
+  &lt;div class="modal__backdrop"&gt;&lt;/div&gt;
+  &lt;div class="modal__dialog"&gt;
+    &lt;button class="modal__close"
+            aria-label="Закрыть окно"&gt;×&lt;/button&gt;
+    &lt;h3 id="modal-title"&gt;Связаться&lt;/h3&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- СЛАЙДЕР -->
+<section id="slider">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">04 · Компонент 3</span>
+      <h2>Слайдер</h2>
+      <p class="lead">Лента <code>.slider__track</code> — ряд слайдов. <code>translateX(-100%)</code> сдвигает её на ширину одного слайда, <code>-200%</code> — на два, а <code>overflow: hidden</code> прячет остальные.</p>
+    </div>
+    <div class="card">
+      <div class="slider" aria-label="Демонстрационный слайдер">
+        <div class="slider__track" id="sliderTrack">
+          <div class="slider__slide">
+            <span class="badge">Слайд 1</span>
+            <h3 class="mt-12">transform: translateX(0%)</h3>
+            <p class="hint">Первый слайд в области видимости.</p>
+          </div>
+          <div class="slider__slide">
+            <span class="badge">Слайд 2</span>
+            <h3 class="mt-12">transform: translateX(-100%)</h3>
+            <p class="hint">Лента сдвинута ровно на один слайд влево.</p>
+          </div>
+          <div class="slider__slide">
+            <span class="badge">Слайд 3</span>
+            <h3 class="mt-12">transform: translateX(-200%)</h3>
+            <p class="hint">Кнопки и точки имеют понятные <code>aria-label</code>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slider__controls">
+        <button class="btn btn-ghost btn-sm" id="sliderPrev" type="button" aria-label="Предыдущий слайд">← Назад</button>
+        <div class="slider__dots" id="sliderDots" role="group" aria-label="Выбор слайда"></div>
+        <button class="btn btn-ghost btn-sm" id="sliderNext" type="button" aria-label="Следующий слайд">Вперёд →</button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ВКЛАДКИ (ТАБЫ) -->
+<section id="tabs">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">05 · Компонент 4</span>
+      <h2>Вкладки (табы)</h2>
+      <p class="lead">Часто нужны для «Описание / Характеристики / Отзывы». Логика: активный таб ↔ активная панель.</p>
+    </div>
+    <div class="card">
+      <div class="tablist" role="tablist" aria-label="Информация о компоненте">
+        <button class="tab-btn" role="tab" type="button" id="tab-desc" aria-selected="true" aria-controls="panel-desc">Описание</button>
+        <button class="tab-btn" role="tab" type="button" id="tab-specs" aria-selected="false" aria-controls="panel-specs" tabindex="-1">Характеристики</button>
+        <button class="tab-btn" role="tab" type="button" id="tab-reviews" aria-selected="false" aria-controls="panel-reviews" tabindex="-1">Отзывы</button>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-desc" aria-labelledby="tab-desc">
+        Заметьте, как повторяется один и тот же паттерн: <strong>найти элементы → снять состояние со всех → поставить на выбранный</strong>. Это классика интерактива в веб-разработке.
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-specs" aria-labelledby="tab-specs" hidden>
+        Поддерживается переключение кликом и стрелками <code>←</code> / <code>→</code> с клавиатуры, используется <code>role="tablist"</code>, <code>role="tab"</code>, <code>role="tabpanel"</code> и <code>aria-selected</code>.
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" hidden>
+        Удобная навигация без мыши: попробуйте перейти на вкладки клавишей <code>Tab</code> и переключать их стрелками!
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ДОСТУПНОСТЬ -->
+<section id="a11y">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">06 · Доступность</span>
+      <h2>Доступность компонентов — не опция, а требование</h2>
+      <p class="lead">Обязательный минимум атрибутов и поведения для каждого из четырёх компонентов.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Компонент</th><th>Что обязательно</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Меню</b></td><td><code>aria-expanded</code>, <code>aria-controls</code>, <code>aria-label</code> у бургера</td></tr>
+          <tr><td><b>Модалка</b></td><td><code>role="dialog"</code>, <code>aria-modal</code>, закрытие по <code>Escape</code>, управление фокусом</td></tr>
+          <tr><td><b>Слайдер</b></td><td><code>aria-label</code> у кнопок, подписи у точек</td></tr>
+          <tr><td><b>Табы</b></td><td><code>role="tablist/tab/tabpanel"</code>, <code>aria-selected</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card mt-24">
+      <h3>Общие принципы</h3>
+      <ul class="list-clean">
+        <li>Любая кнопка-иконка → обязательный <code>aria-label</code>.</li>
+        <li>Любой переключатель состояния → соответствующий <code>aria-*</code> атрибут.</li>
+        <li>Всё, что открывается мышью, должно открываться и закрываться с клавиатуры.</li>
+        <li>Проверяйте: уберите мышь и пройдите компонент только на <code>Tab</code> и <code>Enter</code>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- ЧЕК-ЛИСТ -->
+<section id="checklist">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">07 · Чек-лист</span>
+      <h2>Проверьте свои компоненты</h2>
+      <p class="lead">Отмечайте пункты — прогресс сохраняется в браузере.</p>
+    </div>
+    <div class="card">
+      <div class="checklist" id="checklistBox"></div>
+      <div class="plan-bar mt-16"><i id="checklistBar"></i></div>
+      <p class="hint mt-12">Пройдено <span id="checklistDone">0</span> из <span id="checklistTotal">0</span> · <span id="checklistPct">0%</span></p>
+      <button class="btn btn-ghost btn-sm mt-12" id="checklistReset" type="button">Сбросить</button>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <p><b style="color:var(--text)">Компоненты интерфейса · Интерактивный конспект</b></p>
+      <p style="margin-top:6px">Мобильное меню-бургер, модальные окна, слайдер, вкладки и доступность.</p>
+    </div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="#hero" style="color:var(--muted);text-decoration:none;font-size:.84rem">В начало</a>
+      <a href="#burger" style="color:var(--muted);text-decoration:none;font-size:.84rem">Меню</a>
+      <a href="#modal" style="color:var(--muted);text-decoration:none;font-size:.84rem">Модалка</a>
+      <a href="#slider" style="color:var(--muted);text-decoration:none;font-size:.84rem">Слайдер</a>
+    </div>
+  </div>
+</footer>
+<!-- МОДАЛКИ -->
+<div class="modal" id="modal-contact" role="dialog" aria-modal="true" aria-labelledby="modal-contact-title">
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__dialog">
+    <button class="modal__close" type="button" aria-label="Закрыть окно" data-close-modal>×</button>
+    <span class="badge">role="dialog"</span>
+    <h3 id="modal-contact-title" class="mt-12">Записаться</h3>
+    <p class="hint">Прокрутка фона заблокирована. Нажмите <code>Escape</code> или кликните по затемнённому фону, чтобы закрыть окно и вернуть фокус на кнопку.</p>
+    <div class="mt-16" style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-ghost btn-sm" type="button" data-close-modal>Закрыть</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="modal-confirm" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title">
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__dialog">
+    <button class="modal__close" type="button" aria-label="Закрыть окно" data-close-modal>×</button>
+    <span class="badge" style="color:var(--magenta);border-color:rgba(255,45,149,.4);background:rgba(255,45,149,.1)">aria-modal="true"</span>
+    <h3 id="modal-confirm-title" class="mt-12">Подтверждение удаления</h3>
+    <p class="hint">Одна и та же JS-функция обслуживает любое количество модальных окон благодаря атрибуту <code>data-open-modal</code>.</p>
+    <div class="mt-16" style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn btn-ghost btn-sm" type="button" data-close-modal>Отмена</button>
+      <button class="btn btn-primary btn-sm" type="button" data-close-modal>Подтвердить</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js" defer></script>
+</body>
+</html>
